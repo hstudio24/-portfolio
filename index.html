@@ -2243,7 +2243,22 @@
     .lang-menu button { width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--espresso); font: 500 .92rem inherit; font-family: inherit; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
     .lang-menu button:hover, .lang-menu button[aria-current="true"] { background: rgba(221,184,146,.3); }
     .lang-menu button[aria-current="true"]::after { content: "✓"; color: var(--terracotta); }
-    @media (max-width: 520px) { .lang-toggle { padding: 0 10px; } .lang-globe { display: none; } .nav-actions { gap: 8px; } }
+    .wordmark { flex: none; }
+    .wordmark .logo-img { flex: none; width: auto; max-width: none; height: 30px; }
+    .nav-actions { flex: none; }
+    @media (max-width: 520px) {
+      .lang-toggle { padding: 0 10px; }
+      .lang-globe { display: none; }
+      .nav-actions { gap: 8px; }
+      /* open the menu relative to the screen, so it never runs off the left edge */
+      .lang-switch { position: static; }
+      .lang-menu { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 72px); right: 16px; left: auto; min-width: 190px; max-width: calc(100vw - 32px); }
+    }
+    @media (max-width: 400px) {
+      .nav-wa-btn { padding-left: 14px; padding-right: 14px; font-size: .84rem; }
+      .lang-toggle { padding: 0 9px; font-size: .76rem; }
+      .nav-actions { gap: 6px; }
+    }
     /* Chinese: use a Chinese font and normal letter spacing */
     html[lang="zh-Hans"] body, html[lang="zh-Hans"] :is(h1,h2,h3,.tier-name,.section-eyebrow,.hero-label-text,.btn,.hero-title,.case-title) { font-family: "Noto Sans SC", "Inter", sans-serif; }
     html[lang="zh-Hans"] :is(h1,h2,h3,.section-eyebrow,.hero-label-text,.hero-title) { letter-spacing: .03em; text-transform: none; }
