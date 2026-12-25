@@ -2404,7 +2404,7 @@
 
           <p class="hero-note reveal" style="--delay: 350ms;">
             <span class="hero-note-dot" aria-hidden="true"></span>
-            Launch pricing open for my first 3 clients.
+            Christmas offer: lower prices for every business.
           </p>
         </div>
 
@@ -2609,21 +2609,21 @@
     </section>
 
     <!-- ======================================================================
-         6. LAUNCH PRICING
+         6. CHRISTMAS OFFER (was launch pricing)
          ====================================================================== -->
     <section class="section pricing-section" id="pricing">
       <div class="container">
         <div class="pricing-header reveal">
           <div class="section-eyebrow">PRICING</div>
           <h2>
-            LAUNCH <span class="hand-underline">PRICING.<svg viewBox="0 0 220 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            CHRISTMAS <span class="hand-underline">OFFER.<svg viewBox="0 0 220 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
               <path d="M2 10.5C58 4 156 3.5 218 9.6" stroke="#8C4A3A" stroke-width="2.6" stroke-linecap="round"/>
             </svg></span>
           </h2>
           <p>
-            I'm opening my studio to my first 3 clients in Sabah. Launch clients get the lowest prices in exchange for an honest testimonial and permission to show the project in my portfolio.
+            This Christmas, every business in Sabah gets the lower price, on any package.
           </p>
-          <p class="launch-note" style="margin-top:10px;font-weight:600;">1 launch slot per package, 3 clients in total.</p>
+          <p class="launch-note" style="margin-top:10px;font-weight:600;">Open to every business, no limit.</p>
         </div>
 
         <!-- Three Pricing Cards (prices are set in PRICING_TIERS in the script below) -->
@@ -2637,8 +2637,8 @@
                 <span class="regular-price">RM 299</span>
               </div>
               <div class="tier-tags">
-                <span class="tier-label" id="basicStageLabel">Launch price</span>
-                <span class="tier-subnote tier-spots" id="basicSpots">1 spot left</span>
+                <span class="tier-label" id="basicStageLabel">Christmas offer</span>
+                <span class="tier-subnote tier-spots" id="basicSpots" hidden></span>
                 <span class="tier-save" id="basicSave">Save RM 100</span>
               </div>
             </div>
@@ -2666,8 +2666,8 @@
                 <span class="regular-price">RM 499</span>
               </div>
               <div class="tier-tags">
-                <span class="tier-label" id="standardStageLabel">Launch price</span>
-                <span class="tier-subnote tier-spots" id="standardSpots">1 spot left</span>
+                <span class="tier-label" id="standardStageLabel">Christmas offer</span>
+                <span class="tier-subnote tier-spots" id="standardSpots" hidden></span>
                 <span class="tier-save" id="standardSave">Save RM 100</span>
               </div>
             </div>
@@ -2694,8 +2694,8 @@
                 <span class="regular-price">RM 899</span>
               </div>
               <div class="tier-tags">
-                <span class="tier-label" id="plusStageLabel">Launch price</span>
-                <span class="tier-subnote tier-spots" id="plusSpots">1 spot left</span>
+                <span class="tier-label" id="plusStageLabel">Christmas offer</span>
+                <span class="tier-subnote tier-spots" id="plusSpots" hidden></span>
                 <span class="tier-save" id="plusSave">Save RM 200</span>
               </div>
             </div>
@@ -2769,7 +2769,7 @@
           Each package includes one floating hero picture made from your own food photo (AI-assisted, shown as a sample until you approve it).
         </p>
         <p class="pricing-footnote reveal">
-          Domain and hosting are paid by the client. Prices may rise after the first 3 clients.
+          Domain and hosting are paid by the client. Regular prices return after the Christmas offer.
         </p>
         <p class="pricing-footnote reveal">
           Payments go straight to your own bank account by DuitNow or bank transfer. There is no online payment gateway or automatic confirmation: you check each payment, and guests attach their slip in WhatsApp. Translations are made from your own text for you to review.
@@ -3487,14 +3487,14 @@
       /* ----------------------------------------------------------------------
          B. PRICING TIERS
          ---------------------------------------------------------------------- */
-      /* EDIT PRICES AND SPOTS HERE.
-         launch = launch price, regular = crossed-out price,
-         spotsLeft = launch spots left for that package (change 1 to 0 when it is taken;
-         the card then shows the regular price automatically). */
+      /* EDIT PRICES HERE.
+         launch = Christmas offer price, regular = crossed-out price,
+         offer: true shows the Christmas offer price; set it to false to show only the regular price.
+         (Christmas offer is for everyone: no "spots left" count.) */
       const PRICING_TIERS = {
-        basic: { launch: 199, regular: 299, spotsLeft: 1, packageParam: "Basic" },
-        standard: { launch: 399, regular: 499, spotsLeft: 1, packageParam: "Standard" },
-        plus: { launch: 699, regular: 899, spotsLeft: 1, packageParam: "Plus" }
+        basic: { launch: 199, regular: 299, offer: true, packageParam: "Basic" },
+        standard: { launch: 399, regular: 499, offer: true, packageParam: "Standard" },
+        plus: { launch: 699, regular: 899, offer: true, packageParam: "Plus" }
       };
 
       const rm = (n) => "RM " + Number(n).toLocaleString("en-US");
@@ -3505,7 +3505,7 @@
             const tier = PRICING_TIERS[key];
             const cardEl = document.querySelector(`.price-card[data-tier="${key}"]`);
             if (!cardEl) return;
-            const open = Number(tier.spotsLeft) > 0;
+            const open = tier.offer !== false;
             const currentEl = document.getElementById(`${key}CurrentPrice`);
             const regularEl = cardEl.querySelector(".regular-price");
             const labelEl = document.getElementById(`${key}StageLabel`);
@@ -3519,13 +3519,8 @@
               regularEl.textContent = rm(tier.regular);
               regularEl.hidden = !open;
             }
-            if (labelEl) labelEl.textContent = open ? "Launch price" : "Regular price";
-            if (spotsEl) {
-              spotsEl.textContent = open
-                ? `${tier.spotsLeft} spot${Number(tier.spotsLeft) === 1 ? "" : "s"} left`
-                : "Launch spot taken";
-              spotsEl.classList.toggle("is-full", !open);
-            }
+            if (labelEl) labelEl.textContent = open ? "Christmas offer" : "Regular price";
+            if (spotsEl) spotsEl.hidden = true;   /* no "spots left" count for the Christmas offer */
             if (saveEl) {
               saveEl.textContent = `Save ${rm(tier.regular - tier.launch)}`;
               saveEl.hidden = !open;
@@ -3533,7 +3528,7 @@
             if (ctaEl) {
               ctaEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
                 open
-                  ? `Hi HStudio, I'd like to book the ${tier.packageParam} package at the Launch price (${rm(price)}).`
+                  ? `Hi HStudio, I'd like to book the ${tier.packageParam} package at the Christmas offer price (${rm(price)}).`
                   : `Hi HStudio, I'm interested in the ${tier.packageParam} package (${rm(price)}).`
               )}`;
             }
@@ -3687,15 +3682,14 @@
       "A café and bakery site with a menu, a custom cake quote builder, class and event enquiries, and an order bag with DuitNow deposit and an e-receipt, all sent to WhatsApp. It also works in English, Bahasa Malaysia and Chinese.": ["Website kafe dan bakeri dengan menu, pembina sebut harga kek khas, pertanyaan kelas dan acara, serta beg tempahan dengan deposit DuitNow dan e-resit, semuanya dihantar ke WhatsApp. Ia juga berfungsi dalam Bahasa Inggeris, Bahasa Malaysia dan Cina.", "一个咖啡馆与烘焙坊网站，包含菜单、定制蛋糕报价器、课程与活动咨询，以及带 DuitNow 订金和电子收据的订购袋，全部发送到 WhatsApp。同时支持英文、马来文和中文。"]
     });
     Object.assign(D, {
-      "Launch pricing open for my first 3 clients.": ["Harga pelancaran dibuka untuk 3 klien pertama saya.", "首发优惠价，仅限我的前 3 位客户。"],
-      "LAUNCH": ["HARGA", "首发"],
-      "PRICING.": ["PELANCARAN.", "优惠价。"],
-      "I'm opening my studio to my first 3 clients in Sabah. Launch clients get the lowest prices in exchange for an honest testimonial and permission to show the project in my portfolio.": ["Saya membuka studio saya kepada 3 klien pertama di Sabah. Klien pelancaran mendapat harga paling rendah sebagai pertukaran testimoni jujur dan kebenaran untuk memaparkan projek dalam portfolio saya.", "我正在向沙巴的前 3 位客户开放工作室。首发客户可享最低价格，条件是提供真实的评价，并允许我把项目放进作品集。"],
-      "1 launch slot per package, 3 clients in total.": ["1 slot pelancaran bagi setiap pakej, jumlah 3 klien.", "每个套餐 1 个首发名额，共 3 位客户。"],
-      "Launch price": ["Harga pelancaran", "首发价"],
+      "Christmas offer: lower prices for every business.": ["Tawaran Krismas: harga lebih rendah untuk semua perniagaan.", "圣诞优惠：所有商家都享优惠价。"],
+      "CHRISTMAS": ["TAWARAN", "圣诞"],
+      "OFFER.": ["KRISMAS.", "优惠。"],
+      "This Christmas, every business in Sabah gets the lower price, on any package.": ["Krismas ini, semua perniagaan di Sabah mendapat harga lebih rendah untuk mana-mana pakej.", "这个圣诞节，沙巴所有商家选任何套餐都享优惠价。"],
+      "Open to every business, no limit.": ["Terbuka untuk semua perniagaan, tiada had.", "所有商家都可享，不限名额。"],
+      "Christmas offer": ["Tawaran Krismas", "圣诞优惠"],
       "Regular price": ["Harga biasa", "原价"],
-      "Launch spot taken": ["Slot pelancaran sudah penuh", "首发名额已满"],
-      "Domain and hosting are paid by the client. Prices may rise after the first 3 clients.": ["Domain dan hosting dibayar oleh klien. Harga mungkin naik selepas 3 klien pertama.", "域名和主机费用由客户支付。前 3 位客户之后价格可能上调。"]
+      "Domain and hosting are paid by the client. Regular prices return after the Christmas offer.": ["Domain dan hosting dibayar oleh klien. Harga biasa kembali selepas tawaran Krismas.", "域名和主机费用由客户支付。圣诞优惠结束后恢复原价。"]
     });
     Object.assign(D, {
       "I'm interested in this design": ["Saya berminat dengan reka bentuk ini", "我对这个设计感兴趣"],
